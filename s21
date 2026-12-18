@@ -1,0 +1,129 @@
+SOFTWARE TESTING PRACTICAL | SLIP 21
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Password BVA: 18; A>B coverage: 11,24 (different types).
+
+Q.1) Write BVA and equivalence classes for password accepting 6 to 10 characters. (10 Marks)
+
+1. Boundary Value Analysis (BVA)
+Definition: BVA tests values at and near input boundaries.
+Minimum = 6; Maximum = 10
+Boundary values (including nominal value where distinct) = 5, 6, 7, 8, 9, 10, 11
+
+TC ID | Test data   | Length | Expected result
+------+-------------+--------+----------------
+TC01  | AAAAA       | 5      | Invalid
+TC02  | AAAAAA      | 6      | Valid
+TC03  | AAAAAAA     | 7      | Valid
+TC04  | AAAAAAAA    | 8      | Valid
+TC05  | AAAAAAAAA   | 9      | Valid
+TC06  | AAAAAAAAAA  | 10     | Valid
+TC07  | AAAAAAAAAAA | 11     | Invalid
+
+2. Equivalence Class Partitioning (ECP)
+Definition: ECP divides inputs into valid and invalid groups.
+Class ID | Input condition | Test data   | Type
+---------+-----------------+-------------+--------
+EC01     | Less than 6     | AAAAA       | Invalid
+EC02     | 6 to 10         | AAAAAA      | Valid
+EC03     | More than 10    | AAAAAAAAAAA | Invalid
+
+Conclusion: Only valid password characters in the specified range are accepted.
+
+--------------------------------------------------------------------
+
+Q.2) Calculate statement, path and condition coverage for given A > B code. (20 Marks)
+
+Given Code:
+A. Read A; Read B
+B. If A > B
+C.     Print "A is greater than B"
+D. Else Print "B is greater than A"
+E. End
+
+Flow Graph:
+A
+        |
+        v
+        B (A > B)
+   T  /   \  F
+     v     v
+     C     D
+(Print A)  (Print B)
+      \   /
+        v
+        E (End)
+
+Test Cases:
+TC ID | Test scenario / input | Expected result
+------+-----------------------+--------------------
+TC01  | A=8, B=3; True        | A is greater than B
+TC02  | A=2, B=5; False       | B is greater than A
+
+Statement Coverage: Tests all executable statements.
+Count each read/assignment, if test and print statement; exclude else/end.
+Total statements = 5; Executed statements = 5.
+Statement Coverage = (Executed / Total) x 100 = (5/5) x 100 = 100%.
+
+Path Coverage: Tests all possible execution paths.
+P1: A -> B -> C -> E
+P2: A -> B -> D -> E
+Total paths = 2; Executed paths = 2.
+Path Coverage = (2/2) x 100 = 100%.
+
+Condition Coverage: Tests both True and False outcomes of the condition.
+TC01 -> True; TC02 -> False.
+Total outcomes = 2; Executed outcomes = 2.
+Condition Coverage = (2/2) x 100 = 100%.
+
+Conclusion: The selected test cases achieve 100% of the requested coverage(s).
+Note: For the given code, A=B takes the else branch; its printed text is inaccurate for equality.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Write scenario-based test cases for Library Management System. (20 Marks)
+
+Aim: To verify the functionality and usability of Library Management System.
+
+Test Cases:
+TC ID | Test scenario / input                | Expected result
+------+--------------------------------------+-------------------
+TC01  | Login with valid credentials         | Login successful
+TC02  | Search existing book                 | Book displayed
+TC03  | Issue available book                 | Book issued
+TC04  | Return issued book                   | Book returned
+TC05  | Add book with valid details          | Book added
+TC06  | Login with wrong password            | Error message
+TC07  | Search nonexistent book              | Book not found
+TC08  | Issue unavailable book               | Book unavailable
+TC09  | Return unissued book                 | Error message
+TC10  | Add book with empty required details | Validation message
+
+Conclusion: The test cases cover the important functions of Library Management System.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is BVA?
+   Ans: Testing boundary values of an input range.
+2. What is ECP?
+   Ans: Dividing inputs into valid and invalid groups.
+3. What is black box testing?
+   Ans: Testing functionality without knowing the internal code.
+4. What is statement coverage?
+   Ans: Percentage of executable statements tested.
+5. What is branch coverage?
+   Ans: Percentage of decision branches tested.
+6. What is condition coverage?
+   Ans: Percentage of individual condition outcomes tested.
+7. What is path coverage?
+   Ans: Percentage of execution paths tested.
+8. What is scenario-based testing?
+   Ans: Testing a system using different usage scenarios.
+9. What is usability testing?
+   Ans: Testing how easy a system is to use.
+
+EASY EXAM TIP: Choose library scenarios; combine positive and negative cases.
