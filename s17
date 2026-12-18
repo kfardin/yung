@@ -1,0 +1,109 @@
+SOFTWARE TESTING PRACTICAL | SLIP 17
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: E-Commerce positive/negative: 24; flight test cases: 6,22.
+
+Q.1) Prepare execution data for Flight Booking System. (10 Marks)
+
+Definition: Test execution compares actual results with expected results.
+The following is sample execution data, assuming the system behaves as expected.
+
+TC ID | Scenario / input                   | Expected result   | Actual result (sample) | Status
+------+------------------------------------+-------------------+------------------------+-------
+TC01  | Login with valid credentials       | Login successful  | Login successful       | Pass
+TC02  | Search valid route and future date | Flights displayed | Flights displayed      | Pass
+TC03  | Enter valid passenger details      | Details accepted  | Details accepted       | Pass
+TC04  | Select available seat              | Seat selected     | Seat selected          | Pass
+TC05  | Make successful payment            | Ticket confirmed  | Ticket confirmed       | Pass
+
+Summary: Total = 5; Executed = 5; Passed = 5; Failed = 0 (sample).
+
+Conclusion: In this sample, the listed test cases for Flight Booking System pass.
+
+--------------------------------------------------------------------
+
+Q.2) Prepare test execution data and RTM for Mobile Payment System. (20 Marks)
+
+Definition: Test execution compares actual results with expected results.
+The following is sample execution data, assuming the system behaves as expected.
+
+TC ID | Scenario / input               | Expected result        | Actual result (sample) | Status
+------+--------------------------------+------------------------+------------------------+-------
+TC01  | Login with correct PIN         | Login successful       | Login successful       | Pass
+TC02  | Pay valid recipient and amount | Payment successful     | Payment successful     | Pass
+TC03  | Scan valid QR code             | Recipient displayed    | Recipient displayed    | Pass
+TC04  | View transaction history       | Transactions displayed | Transactions displayed | Pass
+TC05  | Transfer exceeding balance     | Payment rejected       | Payment rejected       | Pass
+
+Summary: Total = 5; Executed = 5; Passed = 5; Failed = 0 (sample).
+
+Requirement Traceability Matrix (RTM)
+Definition: RTM maps system requirements to their test cases.
+Req ID | Requirement                                           | Test Case ID | Status (sample)
+-------+-------------------------------------------------------+--------------+----------------
+REQ01  | Authenticate user                                     | TC01         | Pass
+REQ02  | Process valid payment and reject insufficient balance | TC02, TC05   | Pass
+REQ03  | Scan QR                                               | TC03         | Pass
+REQ04  | View payment history                                  | TC04         | Pass
+
+Requirement Coverage = (Covered requirements / Total requirements) x 100
+= (4/4) x 100 = 100% (of these listed requirements).
+
+Conclusion: In this sample, the listed test cases for Mobile Payment System pass.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Write positive and negative test cases for E-Commerce System. (20 Marks)
+
+1. Positive Test Cases
+Definition: Positive testing checks system behaviour with valid inputs.
+
+Test Cases:
+TC ID | Test scenario / input         | Expected result
+------+-------------------------------+------------------
+TC01  | Login with valid credentials  | Login successful
+TC02  | Search available product      | Product displayed
+TC03  | Add available product to cart | Product added
+TC04  | Enter valid delivery address  | Address accepted
+TC05  | Complete payment              | Order placed
+
+Conclusion: The test cases verify positive functionality of E-Commerce System.
+
+2. Negative Test Cases
+Definition: Negative testing checks system behaviour with invalid inputs.
+
+Test Cases:
+TC ID | Test scenario / input        | Expected result
+------+------------------------------+---------------------
+TC01  | Enter wrong login password   | Error message
+TC02  | Search nonexistent product   | No products found
+TC03  | Add out-of-stock product     | Out of stock message
+TC04  | Leave delivery address blank | Validation message
+TC05  | Payment fails                | Order not placed
+
+Conclusion: The test cases verify negative functionality of E-Commerce System.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is test execution?
+   Ans: Running test cases and comparing actual and expected results.
+2. When does a test case pass?
+   Ans: When actual and expected results match.
+3. What is RTM?
+   Ans: Requirement Traceability Matrix maps requirements to test cases.
+4. What is a test case?
+   Ans: Input, action and expected result used for testing.
+5. What is positive testing?
+   Ans: Testing with valid inputs.
+6. What is negative testing?
+   Ans: Testing with invalid inputs.
+7. What is a use case?
+   Ans: Interaction between an actor and a system to achieve a goal.
+8. What is an actor?
+   Ans: A person or external system interacting with the system.
+
+EASY EXAM TIP: Choose E-Commerce test cases, repeated in Slip 24.
