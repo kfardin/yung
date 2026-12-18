@@ -1,0 +1,147 @@
+SOFTWARE TESTING PRACTICAL | SLIP 11
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Same graph: 9,14,24; maximum-of-two coverage: 21,24 (coverage types differ).
+
+Q.1) Compute cyclomatic complexity and write test cases for the given flow graph. (10 Marks)
+
+Definition: Cyclomatic complexity is the number of independent paths.
+
+Given Flow Graph (redraw in exam):
+          (1) ---------+
+           |           |
+           v           |
+          (2)          |
+         /   \         |
+        v     v        |
+       (3)   (4)       |
+         \   /         |
+          v v          |
+          (5)          |
+           |           |
+           v           |
+          (6) <--------+
+           |
+           v
+          (7)
+
+Nodes: 1, 2, 3, 4, 5, 6, 7 = 7
+Edges: 1->2, 1->6, 2->3, 2->4, 3->5, 4->5, 5->6, 6->7 = 8
+Decision nodes: 1 and 2 = 2
+
+V(G) = E - N + 2 = 8 - 7 + 2 = 3.
+V(G) = P + 1 = 2 + 1 = 3.
+
+Independent Paths:
+P1: 1 -> 6 -> 7
+P2: 1 -> 2 -> 3 -> 5 -> 6 -> 7
+P3: 1 -> 2 -> 4 -> 5 -> 6 -> 7
+
+Test Cases (path-based, since no input conditions are given):
+TC ID | Test scenario / input       | Expected result
+------+-----------------------------+----------------
+TC01  | Choose direct branch 1 -> 6 | Path P1
+TC02  | Choose branch 1 -> 2 -> 3   | Path P2
+TC03  | Choose branch 1 -> 2 -> 4   | Path P3
+
+Conclusion: Cyclomatic Complexity = 3.
+
+--------------------------------------------------------------------
+
+Q.2) Write a decision table for Login screen. (20 Marks)
+
+Definition: A decision table shows conditions and their corresponding actions.
+
+Conditions and Actions:
+Condition / Action | R1 | R2 | R3
+-------------------+----+----+---
+Username valid?    | Y  | Y  | N
+Password correct?  | Y  | N  | -
+Allow login        | X  | -  | -
+Show error         | -  | X  | X
+Y = Yes; N = No; X = Perform action; - = No action / not relevant.
+
+Test Cases:
+TC ID | Test scenario / input          | Expected result
+------+--------------------------------+-----------------
+TC01  | Valid username and password    | Login successful
+TC02  | Valid username, wrong password | Error message
+TC03  | Invalid username, any password | Error message
+
+Conclusion: Login is allowed only when both credentials are valid.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Calculate statement, path and condition coverage for the given A > B code. (20 Marks)
+
+Given Code:
+A. Read A; Read B
+B. If A > B
+C.     Print "A is greater than B"
+D. Else Print "B is greater than A"
+E. End
+
+Flow Graph:
+A
+        |
+        v
+        B (A > B)
+   T  /   \  F
+     v     v
+     C     D
+(Print A)  (Print B)
+      \   /
+        v
+        E (End)
+
+Test Cases:
+TC ID | Test scenario / input | Expected result
+------+-----------------------+--------------------
+TC01  | A=8, B=3; True        | A is greater than B
+TC02  | A=2, B=5; False       | B is greater than A
+
+Statement Coverage: Tests all executable statements.
+Count each read/assignment, if test and print statement; exclude else/end.
+Total statements = 5; Executed statements = 5.
+Statement Coverage = (Executed / Total) x 100 = (5/5) x 100 = 100%.
+
+Path Coverage: Tests all possible execution paths.
+P1: A -> B -> C -> E
+P2: A -> B -> D -> E
+Total paths = 2; Executed paths = 2.
+Path Coverage = (2/2) x 100 = 100%.
+
+Condition Coverage: Tests both True and False outcomes of the condition.
+TC01 -> True; TC02 -> False.
+Total outcomes = 2; Executed outcomes = 2.
+Condition Coverage = (2/2) x 100 = 100%.
+
+Conclusion: The selected test cases achieve 100% of the requested coverage(s).
+Note: For the given code, A=B takes the else branch; its printed text is inaccurate for equality.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is cyclomatic complexity?
+   Ans: Number of linearly independent paths.
+2. What are nodes and edges?
+   Ans: Nodes are graph points; edges are their connections.
+3. What is a decision node?
+   Ans: A node with alternative outgoing branches.
+4. What is a decision table?
+   Ans: A table showing conditions and their actions.
+5. What is a rule?
+   Ans: One combination of conditions and corresponding actions.
+6. What is statement coverage?
+   Ans: Percentage of executable statements tested.
+7. What is branch coverage?
+   Ans: Percentage of decision branches tested.
+8. What is condition coverage?
+   Ans: Percentage of individual condition outcomes tested.
+9. What is path coverage?
+   Ans: Percentage of execution paths tested.
+
+EASY EXAM TIP: Choose login decision table; only two conditions.
