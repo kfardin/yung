@@ -1,0 +1,115 @@
+SOFTWARE TESTING PRACTICAL | SLIP 15
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Chair: 7.
+
+Q.1) Write test cases to find code coverage for leap year checking. (10 Marks)
+
+Aim: To design code coverage test cases for leap year checking.
+
+Program:
+Read year
+If year % 400 == 0
+    Print "Leap year"
+Else if year % 100 == 0
+    Print "Not leap year"
+Else if year % 4 == 0
+    Print "Leap year"
+Else
+    Print "Not leap year"
+
+Test Cases:
+TC ID | Year | Div by 400 | Div by 100* | Div by 4* | Expected result
+------+------+------------+-------------+-----------+----------------
+TC01  | 2000 | T          | -           | -         | Leap year
+TC02  | 1900 | F          | T           | -         | Not leap year
+TC03  | 2024 | F          | F           | T         | Leap year
+TC04  | 2023 | F          | F           | F         | Not leap year
+* - means not evaluated because an earlier decision determines the output.
+
+Branch/condition coverage = (6/6) x 100 = 100%.
+Statement coverage = (8/8) x 100 = 100% (read + 3 tests + 4 prints).
+All four complete paths are covered.
+Conclusion: Four test cases cover all branches.
+
+--------------------------------------------------------------------
+
+Q.2) Write scenario-based test cases for a chair. (20 Marks)
+
+Aim: To verify the functionality and usability of a chair.
+Assumption: Normal four-legged chair with backrest.
+
+Test Cases:
+TC ID | Test scenario / input | Expected result
+------+-----------------------+--------------------------
+TC01  | Check colour          | Matches specification
+TC02  | Check dimensions      | Matches specification
+TC03  | Check material        | Meets specification
+TC04  | Inspect legs          | Legs are stable
+TC05  | Sit on chair          | Comfortable seating
+TC06  | Apply rated load      | Supports specified weight
+TC07  | Check backrest        | Provides support
+TC08  | Inspect edges         | No sharp edges
+TC09  | Place on flat floor   | Does not wobble
+TC10  | Repeated normal use   | No damage
+
+Conclusion: The test cases cover the important functions of a chair.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Prepare test execution data and RTM for Job Recruitment System. (20 Marks)
+
+Definition: Test execution compares actual results with expected results.
+The following is sample execution data, assuming the system behaves as expected.
+
+TC ID | Scenario / input            | Expected result       | Actual result (sample) | Status
+------+-----------------------------+-----------------------+------------------------+-------
+TC01  | Register with valid details | Account created       | Account created        | Pass
+TC02  | Search available job        | Jobs displayed        | Jobs displayed         | Pass
+TC03  | Upload valid resume         | Resume uploaded       | Resume uploaded        | Pass
+TC04  | Apply for open job          | Application submitted | Application submitted  | Pass
+TC05  | Check application status    | Status displayed      | Status displayed       | Pass
+
+Summary: Total = 5; Executed = 5; Passed = 5; Failed = 0 (sample).
+
+Requirement Traceability Matrix (RTM)
+Definition: RTM maps system requirements to their test cases.
+Req ID | Requirement        | Test Case ID | Status (sample)
+-------+--------------------+--------------+----------------
+REQ01  | Register applicant | TC01         | Pass
+REQ02  | Search jobs        | TC02         | Pass
+REQ03  | Upload resume      | TC03         | Pass
+REQ04  | Submit application | TC04         | Pass
+REQ05  | Track application  | TC05         | Pass
+
+Requirement Coverage = (Covered requirements / Total requirements) x 100
+= (5/5) x 100 = 100% (of these listed requirements).
+
+Conclusion: In this sample, the listed test cases for Job Recruitment System pass.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is statement coverage?
+   Ans: Percentage of executable statements tested.
+2. What is branch coverage?
+   Ans: Percentage of decision branches tested.
+3. What is condition coverage?
+   Ans: Percentage of individual condition outcomes tested.
+4. What is path coverage?
+   Ans: Percentage of execution paths tested.
+5. What is scenario-based testing?
+   Ans: Testing a system using different usage scenarios.
+6. What is usability testing?
+   Ans: Testing how easy a system is to use.
+7. What is test execution?
+   Ans: Running test cases and comparing actual and expected results.
+8. When does a test case pass?
+   Ans: When actual and expected results match.
+9. What is RTM?
+   Ans: Requirement Traceability Matrix maps requirements to test cases.
+
+EASY EXAM TIP: Choose chair; same answer as Slip 7.
