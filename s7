@@ -1,0 +1,106 @@
+SOFTWARE TESTING PRACTICAL | SLIP 07
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Sign In: 4; chair: 15.
+
+Q.1) Write BVA and equivalence classes for password accepting 8 to 14 characters with capital, small, special and digit. (10 Marks)
+
+1. Boundary Value Analysis (BVA)
+Definition: BVA tests values at and near input boundaries.
+Minimum = 8; Maximum = 14
+Boundary values (including nominal value where distinct) = 7, 8, 9, 11, 13, 14, 15
+
+TC ID | Test data       | Length | Expected result
+------+-----------------+--------+----------------
+TC01  | Ab@1111         | 7      | Invalid
+TC02  | Ab@11111        | 8      | Valid
+TC03  | Ab@111111       | 9      | Valid
+TC04  | Ab@11111111     | 11     | Valid
+TC05  | Ab@1111111111   | 13     | Valid
+TC06  | Ab@11111111111  | 14     | Valid
+TC07  | Ab@111111111111 | 15     | Invalid
+
+2. Equivalence Class Partitioning (ECP)
+Definition: ECP divides inputs into valid and invalid groups.
+Class ID | Input condition   | Test data       | Type
+---------+-------------------+-----------------+--------
+EC01     | Less than 8       | Ab@1111         | Invalid
+EC02     | 8 to 14           | Ab@11111        | Valid
+EC03     | More than 14      | Ab@111111111111 | Invalid
+EC04     | No capital letter | ab@12345        | Invalid
+EC05     | No small letter   | AB@12345        | Invalid
+EC06     | No special symbol | Abc12345        | Invalid
+EC07     | No digit          | Abcdefg@        | Invalid
+
+Conclusion: Only valid password characters in the specified range are accepted.
+Assumption: Password must contain at least one uppercase letter, lowercase letter, special symbol and digit.
+
+--------------------------------------------------------------------
+
+Q.2) Write scenario-based test cases to improve user experience for the given Sign In page. (20 Marks)
+
+Aim: To verify the functionality and usability of the given Sign In page.
+
+Test Cases:
+TC ID | Test scenario / input    | Expected result
+------+--------------------------+---------------------------
+TC01  | Valid email and password | Sign in successful
+TC02  | Valid phone and password | Sign in successful
+TC03  | Invalid email format     | Validation message
+TC04  | Wrong password           | Error message
+TC05  | Blank fields             | Required field message
+TC06  | Click Show password      | Password visible
+TC07  | Click Hide password      | Password hidden
+TC08  | Click Forgot password    | Recovery page opens
+TC09  | Sign in with Apple       | Apple authentication opens
+TC10  | Open on mobile           | Page displays properly
+
+Conclusion: The test cases cover the important functions of the given Sign In page.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Write scenario-based test cases for a chair. (20 Marks)
+
+Aim: To verify the functionality and usability of a chair.
+Assumption: Normal four-legged chair with backrest.
+
+Test Cases:
+TC ID | Test scenario / input | Expected result
+------+-----------------------+--------------------------
+TC01  | Check colour          | Matches specification
+TC02  | Check dimensions      | Matches specification
+TC03  | Check material        | Meets specification
+TC04  | Inspect legs          | Legs are stable
+TC05  | Sit on chair          | Comfortable seating
+TC06  | Apply rated load      | Supports specified weight
+TC07  | Check backrest        | Provides support
+TC08  | Inspect edges         | No sharp edges
+TC09  | Place on flat floor   | Does not wobble
+TC10  | Repeated normal use   | No damage
+
+Conclusion: The test cases cover the important functions of a chair.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is BVA?
+   Ans: Testing boundary values of an input range.
+2. What is ECP?
+   Ans: Dividing inputs into valid and invalid groups.
+3. What is black box testing?
+   Ans: Testing functionality without knowing the internal code.
+4. What is scenario-based testing?
+   Ans: Testing a system using different usage scenarios.
+5. What is usability testing?
+   Ans: Testing how easy a system is to use.
+6. What is a test case?
+   Ans: Input, action and expected result used for testing.
+7. What is positive testing?
+   Ans: Testing with valid inputs.
+8. What is negative testing?
+   Ans: Testing with invalid inputs.
+
+EASY EXAM TIP: Chair test cases are easy and repeated.
