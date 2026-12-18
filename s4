@@ -1,0 +1,104 @@
+SOFTWARE TESTING PRACTICAL | SLIP 04
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Sign In page: 7.
+
+Q.1) Write BVA and equivalence classes for a text box accepting 4 to 6 characters. (10 Marks)
+
+1. Boundary Value Analysis (BVA)
+Definition: BVA tests values at and near input boundaries.
+Minimum = 4; Maximum = 6
+Boundary values (including nominal value where distinct) = 3, 4, 5, 6, 7
+
+TC ID | Test data | Length | Expected result
+------+-----------+--------+----------------
+TC01  | AAA       | 3      | Invalid
+TC02  | AAAA      | 4      | Valid
+TC03  | AAAAA     | 5      | Valid
+TC04  | AAAAAA    | 6      | Valid
+TC05  | AAAAAAA   | 7      | Invalid
+
+2. Equivalence Class Partitioning (ECP)
+Definition: ECP divides inputs into valid and invalid groups.
+Class ID | Input condition | Test data | Type
+---------+-----------------+-----------+--------
+EC01     | Less than 4     | AAA       | Invalid
+EC02     | 4 to 6          | AAAA      | Valid
+EC03     | More than 6     | AAAAAAA   | Invalid
+
+Conclusion: Only valid characters in the specified range are accepted.
+
+--------------------------------------------------------------------
+
+Q.2) Write scenario-based test cases to improve user experience for the given Sign In page. (20 Marks)
+
+Aim: To verify the functionality and usability of the given Sign In page.
+
+Test Cases:
+TC ID | Test scenario / input    | Expected result
+------+--------------------------+---------------------------
+TC01  | Valid email and password | Sign in successful
+TC02  | Valid phone and password | Sign in successful
+TC03  | Invalid email format     | Validation message
+TC04  | Wrong password           | Error message
+TC05  | Blank fields             | Required field message
+TC06  | Click Show password      | Password visible
+TC07  | Click Hide password      | Password hidden
+TC08  | Click Forgot password    | Recovery page opens
+TC09  | Sign in with Apple       | Apple authentication opens
+TC10  | Open on mobile           | Page displays properly
+
+Conclusion: The test cases cover the important functions of the given Sign In page.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Write a decision table for E-Commerce website. (20 Marks)
+
+Definition: A decision table shows conditions and their corresponding actions.
+Assumption: Login required; online payment checkout.
+
+Conditions and Actions:
+Condition / Action   | R1 | R2 | R3 | R4
+---------------------+----+----+----+---
+User logged in?      | Y  | Y  | Y  | N
+Product available?   | Y  | Y  | N  | -
+Payment successful?  | Y  | N  | -  | -
+ACTION               |    |    |    |
+Place order          | X  | -  | -  | -
+Retry payment        | -  | X  | -  | -
+Display out of stock | -  | -  | X  | -
+Ask user to login    | -  | -  | -  | X
+Y = Yes, N = No, - = Not relevant / no action, X = Perform action.
+
+Test Cases:
+TC ID | Test scenario / input    | Expected result
+------+--------------------------+---------------------
+TC01  | All conditions satisfied | Place order
+TC02  | Payment successful? = No | Retry payment
+TC03  | Product available? = No  | Display out of stock
+TC04  | User logged in? = No     | Ask user to login
+
+Conclusion: The decision table covers all outcomes of the assumed E-Commerce website flow.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is BVA?
+   Ans: Testing boundary values of an input range.
+2. What is ECP?
+   Ans: Dividing inputs into valid and invalid groups.
+3. What is black box testing?
+   Ans: Testing functionality without knowing the internal code.
+4. What is scenario-based testing?
+   Ans: Testing a system using different usage scenarios.
+5. What is usability testing?
+   Ans: Testing how easy a system is to use.
+6. What is a decision table?
+   Ans: A table showing conditions and their actions.
+7. What is a rule?
+   Ans: One combination of conditions and corresponding actions.
+
+EASY EXAM TIP: Choose the Sign In page or decision table; both use simple tables.
