@@ -1,0 +1,156 @@
+SOFTWARE TESTING PRACTICAL | SLIP 24
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Same graph: 9,11,14; E-Commerce: 17; comparison coverage: 11,21.
+
+Q.1) Compute cyclomatic complexity and write test cases for the given flow graph. (10 Marks)
+
+Definition: Cyclomatic complexity is the number of independent paths.
+
+Given Flow Graph (redraw in exam):
+          (1) ---------+
+           |           |
+           v           |
+          (2)          |
+         /   \         |
+        v     v        |
+       (3)   (4)       |
+         \   /         |
+          v v          |
+          (5)          |
+           |           |
+           v           |
+          (6) <--------+
+           |
+           v
+          (7)
+
+Nodes: 1, 2, 3, 4, 5, 6, 7 = 7
+Edges: 1->2, 1->6, 2->3, 2->4, 3->5, 4->5, 5->6, 6->7 = 8
+Decision nodes: 1 and 2 = 2
+
+V(G) = E - N + 2 = 8 - 7 + 2 = 3.
+V(G) = P + 1 = 2 + 1 = 3.
+
+Independent Paths:
+P1: 1 -> 6 -> 7
+P2: 1 -> 2 -> 3 -> 5 -> 6 -> 7
+P3: 1 -> 2 -> 4 -> 5 -> 6 -> 7
+
+Test Cases (path-based, since no input conditions are given):
+TC ID | Test scenario / input       | Expected result
+------+-----------------------------+----------------
+TC01  | Choose direct branch 1 -> 6 | Path P1
+TC02  | Choose branch 1 -> 2 -> 3   | Path P2
+TC03  | Choose branch 1 -> 2 -> 4   | Path P3
+
+Conclusion: Cyclomatic Complexity = 3.
+
+--------------------------------------------------------------------
+
+Q.2) Calculate statement, branch and condition coverage for given A > B code. (20 Marks)
+
+Given Code:
+A. Read A; Read B
+B. If A > B
+C.     Print "A is greater than B"
+D. Else Print "B is greater than A"
+E. End
+
+Flow Graph:
+A
+        |
+        v
+        B (A > B)
+   T  /   \  F
+     v     v
+     C     D
+(Print A)  (Print B)
+      \   /
+        v
+        E (End)
+
+Test Cases:
+TC ID | Test scenario / input | Expected result
+------+-----------------------+--------------------
+TC01  | A=8, B=3; True        | A is greater than B
+TC02  | A=2, B=5; False       | B is greater than A
+
+Statement Coverage: Tests all executable statements.
+Count each read/assignment, if test and print statement; exclude else/end.
+Total statements = 5; Executed statements = 5.
+Statement Coverage = (Executed / Total) x 100 = (5/5) x 100 = 100%.
+
+Branch Coverage: Tests both True and False outcomes of the condition.
+TC01 -> True; TC02 -> False.
+Total outcomes = 2; Executed outcomes = 2.
+Branch Coverage = (2/2) x 100 = 100%.
+
+Condition Coverage: Tests both True and False outcomes of the condition.
+TC01 -> True; TC02 -> False.
+Total outcomes = 2; Executed outcomes = 2.
+Condition Coverage = (2/2) x 100 = 100%.
+
+Conclusion: The selected test cases achieve 100% of the requested coverage(s).
+Note: For the given code, A=B takes the else branch; its printed text is inaccurate for equality.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Write positive and negative test cases for E-Commerce System. (20 Marks)
+
+1. Positive Test Cases
+Definition: Positive testing checks system behaviour with valid inputs.
+
+Test Cases:
+TC ID | Test scenario / input         | Expected result
+------+-------------------------------+------------------
+TC01  | Login with valid credentials  | Login successful
+TC02  | Search available product      | Product displayed
+TC03  | Add available product to cart | Product added
+TC04  | Enter valid delivery address  | Address accepted
+TC05  | Complete payment              | Order placed
+
+Conclusion: The test cases verify positive functionality of E-Commerce System.
+
+2. Negative Test Cases
+Definition: Negative testing checks system behaviour with invalid inputs.
+
+Test Cases:
+TC ID | Test scenario / input        | Expected result
+------+------------------------------+---------------------
+TC01  | Enter wrong login password   | Error message
+TC02  | Search nonexistent product   | No products found
+TC03  | Add out-of-stock product     | Out of stock message
+TC04  | Leave delivery address blank | Validation message
+TC05  | Payment fails                | Order not placed
+
+Conclusion: The test cases verify negative functionality of E-Commerce System.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is cyclomatic complexity?
+   Ans: Number of linearly independent paths.
+2. What are nodes and edges?
+   Ans: Nodes are graph points; edges are their connections.
+3. What is a decision node?
+   Ans: A node with alternative outgoing branches.
+4. What is statement coverage?
+   Ans: Percentage of executable statements tested.
+5. What is branch coverage?
+   Ans: Percentage of decision branches tested.
+6. What is condition coverage?
+   Ans: Percentage of individual condition outcomes tested.
+7. What is path coverage?
+   Ans: Percentage of execution paths tested.
+8. What is a test case?
+   Ans: Input, action and expected result used for testing.
+9. What is positive testing?
+   Ans: Testing with valid inputs.
+10. What is negative testing?
+   Ans: Testing with invalid inputs.
+
+EASY EXAM TIP: Choose E-Commerce or familiar coverage; Q2 asks BRANCH, not path.
