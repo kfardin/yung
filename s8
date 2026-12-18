@@ -1,0 +1,110 @@
+SOFTWARE TESTING PRACTICAL | SLIP 08
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Pen: 3,12,20; even/odd graph pattern: 3.
+
+Q.1) Write any five positive test cases for ATM System. (10 Marks)
+
+Definition: Positive testing checks system behaviour with valid inputs.
+
+Test Cases:
+TC ID | Test scenario / input                | Expected result
+------+--------------------------------------+----------------------------
+TC01  | Enter valid card and PIN             | Access granted
+TC02  | Select balance enquiry               | Balance displayed
+TC03  | Withdraw valid amount within balance | Cash dispensed
+TC04  | Enter valid new PIN and confirm      | PIN changed
+TC05  | Request mini statement               | Statement displayed/printed
+
+Conclusion: The test cases verify positive functionality of ATM System.
+
+--------------------------------------------------------------------
+
+Q.2) Write scenario-based test cases for a pen. (20 Marks)
+
+Aim: To verify the functionality and usability of a pen.
+Assumption: Normal refillable pen with cap.
+
+Test Cases:
+TC ID | Test scenario / input        | Expected result
+------+------------------------------+----------------------
+TC01  | Check colour                 | Matches specification
+TC02  | Check size                   | Matches specification
+TC03  | Write on paper               | Writes clearly
+TC04  | Check ink flow               | Ink flows smoothly
+TC05  | Hold and write               | Comfortable grip
+TC06  | Inspect ink leakage          | No leakage
+TC07  | Fit the cap                  | Cap fits correctly
+TC08  | Drop from normal desk height | Pen remains usable
+TC09  | Write continuously           | Smooth writing
+TC10  | Replace refill               | Refill fits and works
+
+Conclusion: The test cases cover the important functions of a pen.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Find cyclomatic complexity to find if a number is positive or negative. (20 Marks)
+
+Definition: Cyclomatic complexity is the number of independent paths.
+
+Program:
+A. Read N
+B. If N > 0
+C.     Print "Positive"
+D. Else Print "Negative"
+E. End
+
+Flow Graph:
+A
+        |
+        v
+        B (N > 0)
+   T  /   \  F
+     v     v
+     C     D
+(Positive)  (Negative)
+      \   /
+        v
+        E (End)
+
+N = 5, E = 5, P = 1.
+V(G) = E - N + 2 = 5 - 5 + 2 = 2.
+V(G) = P + 1 = 1 + 1 = 2.
+
+Independent paths:
+P1: A -> B -> C -> E
+P2: A -> B -> D -> E
+
+Test Cases:
+TC ID | Test scenario / input | Expected result
+------+-----------------------+----------------
+TC01  | N = 5                 | Positive
+TC02  | N = -5                | Negative
+
+Conclusion: Cyclomatic Complexity = 2.
+Assumption: N is nonzero. Zero is neither positive nor negative. If zero must be tested separately, add another condition; complexity becomes 3.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is a test case?
+   Ans: Input, action and expected result used for testing.
+2. What is positive testing?
+   Ans: Testing with valid inputs.
+3. What is negative testing?
+   Ans: Testing with invalid inputs.
+4. What is cyclomatic complexity?
+   Ans: Number of linearly independent paths.
+5. What are nodes and edges?
+   Ans: Nodes are graph points; edges are their connections.
+6. What is a decision node?
+   Ans: A node with alternative outgoing branches.
+7. What is scenario-based testing?
+   Ans: Testing a system using different usage scenarios.
+8. What is usability testing?
+   Ans: Testing how easy a system is to use.
+
+EASY EXAM TIP: Choose pen; same answer as Slip 3.
