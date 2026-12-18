@@ -1,0 +1,140 @@
+SOFTWARE TESTING PRACTICAL | SLIP 14
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Same graph: 9,11,24; similar library scenarios in 2,3,5,9,12,21.
+
+Q.1) Compute cyclomatic complexity and write test cases for the given flow graph. (10 Marks)
+
+Definition: Cyclomatic complexity is the number of independent paths.
+
+Given Flow Graph (redraw in exam):
+          (1) ---------+
+           |           |
+           v           |
+          (2)          |
+         /   \         |
+        v     v        |
+       (3)   (4)       |
+         \   /         |
+          v v          |
+          (5)          |
+           |           |
+           v           |
+          (6) <--------+
+           |
+           v
+          (7)
+
+Nodes: 1, 2, 3, 4, 5, 6, 7 = 7
+Edges: 1->2, 1->6, 2->3, 2->4, 3->5, 4->5, 5->6, 6->7 = 8
+Decision nodes: 1 and 2 = 2
+
+V(G) = E - N + 2 = 8 - 7 + 2 = 3.
+V(G) = P + 1 = 2 + 1 = 3.
+
+Independent Paths:
+P1: 1 -> 6 -> 7
+P2: 1 -> 2 -> 3 -> 5 -> 6 -> 7
+P3: 1 -> 2 -> 4 -> 5 -> 6 -> 7
+
+Test Cases (path-based, since no input conditions are given):
+TC ID | Test scenario / input       | Expected result
+------+-----------------------------+----------------
+TC01  | Choose direct branch 1 -> 6 | Path P1
+TC02  | Choose branch 1 -> 2 -> 3   | Path P2
+TC03  | Choose branch 1 -> 2 -> 4   | Path P3
+
+Conclusion: Cyclomatic Complexity = 3.
+
+--------------------------------------------------------------------
+
+Q.2) Develop use case scenarios for Library Management System. (20 Marks)
+
+Definition: A use case describes how a user interacts with a system to achieve a goal.
+Actor: Registered user (or new user for registration).
+Precondition: System is available; login is required for protected functions.
+
+UC ID | Use case           | User action              | System response
+------+--------------------+--------------------------+---------------------
+UC01  | Login              | Enter credentials        | Open dashboard
+UC02  | Search book        | Enter book title         | Show matching books
+UC03  | Check availability | Select book              | Show availability
+UC04  | Issue book         | Request available book   | Create issue record
+UC05  | Return book        | Return issued book       | Update return record
+UC06  | Renew book         | Request eligible renewal | Extend due date
+UC07  | View due date      | Open issued books        | Display due date
+UC08  | Add book           | Librarian enters details | Book added
+UC09  | View history       | Open transaction history | Show records
+UC10  | Logout             | Click Logout             | End session
+
+Alternative flow: Invalid input or unavailable service -> Show error and allow correction/retry.
+Postcondition: The successful action is recorded by the system.
+Conclusion: Major use cases of Library Management System are covered.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Find cyclomatic complexity to find factorial of a number. (20 Marks)
+
+Definition: Cyclomatic complexity is the number of independent paths.
+Assumption: Input N is a non-negative integer.
+
+Program:
+A. Read N; fact = 1; i = 1
+B. While i <= N
+C.     fact = fact * i; i = i + 1
+       Go back to B
+D. Print fact
+E. End
+
+Flow Graph:
+       A
+       |
+       v
+   +-> B -----False----> D ---> E
+   |   |
+   |   | True
+   |   v
+   +---C
+
+Edges: A->B, B->C, C->B, B->D, D->E = 5
+Nodes = 5; Decision nodes = 1
+V(G) = E - N + 2 = 5 - 5 + 2 = 2
+V(G) = P + 1 = 1 + 1 = 2
+
+Independent Paths:
+P1: A -> B -> D -> E
+P2: A -> B -> C -> B -> D -> E
+
+Test Cases:
+TC ID | Test scenario / input       | Expected result
+------+-----------------------------+----------------
+TC01  | N = 0 (zero iterations, P1) | 1
+TC02  | N = 1 (one iteration, P2)   | 1
+TC03  | N = 5 (additional test)     | 120
+
+Conclusion: Cyclomatic Complexity = 2.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is cyclomatic complexity?
+   Ans: Number of linearly independent paths.
+2. What are nodes and edges?
+   Ans: Nodes are graph points; edges are their connections.
+3. What is a decision node?
+   Ans: A node with alternative outgoing branches.
+4. What is a use case?
+   Ans: Interaction between an actor and a system to achieve a goal.
+5. What is an actor?
+   Ans: A person or external system interacting with the system.
+6. What is a test case?
+   Ans: Input, action and expected result used for testing.
+7. What is positive testing?
+   Ans: Testing with valid inputs.
+8. What is negative testing?
+   Ans: Testing with invalid inputs.
+
+EASY EXAM TIP: Factorial has one loop decision; complexity 2 for the shown algorithm.
