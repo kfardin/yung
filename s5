@@ -1,0 +1,98 @@
+SOFTWARE TESTING PRACTICAL | SLIP 05
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Library RTM: 9,12; normal lift: 9 (different restriction).
+
+Q.1) Write any five negative test cases for Library Management System. (10 Marks)
+
+Definition: Negative testing checks system behaviour with invalid inputs.
+
+Test Cases:
+TC ID | Test scenario / input                | Expected result
+------+--------------------------------------+-------------------
+TC01  | Login with wrong password            | Error message
+TC02  | Search nonexistent book              | Book not found
+TC03  | Issue unavailable book               | Book unavailable
+TC04  | Return unissued book                 | Error message
+TC05  | Add book with empty required details | Validation message
+
+Conclusion: The test cases verify negative functionality of Library Management System.
+
+--------------------------------------------------------------------
+
+Q.2) Write scenario-based test cases for a lift stopping on odd floors of an 8-floor building. (20 Marks)
+
+Aim: To verify the functionality and usability of odd-floor lift.
+Assumption: Floors numbered 1 to 8; normal lift door safety.
+
+Test Cases:
+TC ID | Test scenario / input      | Expected result
+------+----------------------------+------------------------
+TC01  | Request floor 1            | Lift stops
+TC02  | Request floor 2            | Lift does not stop
+TC03  | Request floor 3            | Lift stops
+TC04  | Request floor 4            | Lift does not stop
+TC05  | Request floor 5            | Lift stops
+TC06  | Request floor 6            | Lift does not stop
+TC07  | Request floor 7            | Lift stops
+TC08  | Request floor 8            | Lift does not stop
+TC09  | Check door at odd floor    | Door opens when stopped
+TC10  | Check door during movement | Door remains closed
+
+Conclusion: The test cases cover the important functions of odd-floor lift.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Prepare test execution data and RTM for Library Management System. (20 Marks)
+
+Definition: Test execution compares actual results with expected results.
+The following is sample execution data, assuming the system behaves as expected.
+
+TC ID | Scenario / input             | Expected result  | Actual result (sample) | Status
+------+------------------------------+------------------+------------------------+-------
+TC01  | Login with valid credentials | Login successful | Login successful       | Pass
+TC02  | Search existing book         | Book displayed   | Book displayed         | Pass
+TC03  | Issue available book         | Book issued      | Book issued            | Pass
+TC04  | Return issued book           | Book returned    | Book returned          | Pass
+TC05  | Login with wrong password    | Error message    | Error message          | Pass
+
+Summary: Total = 5; Executed = 5; Passed = 5; Failed = 0 (sample).
+
+Requirement Traceability Matrix (RTM)
+Definition: RTM maps system requirements to their test cases.
+Req ID | Requirement       | Test Case ID | Status (sample)
+-------+-------------------+--------------+----------------
+REQ01  | Authenticate user | TC01, TC05   | Pass
+REQ02  | Search books      | TC02         | Pass
+REQ03  | Issue books       | TC03         | Pass
+REQ04  | Return books      | TC04         | Pass
+
+Requirement Coverage = (Covered requirements / Total requirements) x 100
+= (4/4) x 100 = 100% (of these listed requirements).
+
+Conclusion: In this sample, the listed test cases for Library Management System pass.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is a test case?
+   Ans: Input, action and expected result used for testing.
+2. What is positive testing?
+   Ans: Testing with valid inputs.
+3. What is negative testing?
+   Ans: Testing with invalid inputs.
+4. What is test execution?
+   Ans: Running test cases and comparing actual and expected results.
+5. When does a test case pass?
+   Ans: When actual and expected results match.
+6. What is RTM?
+   Ans: Requirement Traceability Matrix maps requirements to test cases.
+7. What is scenario-based testing?
+   Ans: Testing a system using different usage scenarios.
+8. What is usability testing?
+   Ans: Testing how easy a system is to use.
+
+EASY EXAM TIP: Odd floors 1,3,5,7 = stop; even floors = no stop.
