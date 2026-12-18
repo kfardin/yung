@@ -1,0 +1,126 @@
+SOFTWARE TESTING PRACTICAL | SLIP 09
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Same graph structure: 11,14,24; Library RTM: 5,12.
+
+Q.1) Compute cyclomatic complexity and write test cases for the given flow graph. (10 Marks)
+
+Definition: Cyclomatic complexity is the number of independent paths.
+
+Given Flow Graph (redraw in exam):
+          (1) ---------+
+           |           |
+           v           |
+          (2)          |
+         /   \         |
+        v     v        |
+       (3)   (4)       |
+         \   /         |
+          v v          |
+          (5)          |
+           |           |
+           v           |
+          (6) <--------+
+           |
+           v
+          (7)
+
+Nodes: 1, 2, 3, 4, 5, 6, 7 = 7
+Edges: 1->2, 1->6, 2->3, 2->4, 3->5, 4->5, 5->6, 6->7 = 8
+Decision nodes: 1 and 2 = 2
+
+V(G) = E - N + 2 = 8 - 7 + 2 = 3.
+V(G) = P + 1 = 2 + 1 = 3.
+
+Independent Paths:
+P1: 1 -> 6 -> 7
+P2: 1 -> 2 -> 3 -> 5 -> 6 -> 7
+P3: 1 -> 2 -> 4 -> 5 -> 6 -> 7
+
+Test Cases (path-based, since no input conditions are given):
+TC ID | Test scenario / input       | Expected result
+------+-----------------------------+----------------
+TC01  | Choose direct branch 1 -> 6 | Path P1
+TC02  | Choose branch 1 -> 2 -> 3   | Path P2
+TC03  | Choose branch 1 -> 2 -> 4   | Path P3
+
+Conclusion: Cyclomatic Complexity = 3.
+
+--------------------------------------------------------------------
+
+Q.2) Prepare test execution data and RTM for Library Management System. (20 Marks)
+
+Definition: Test execution compares actual results with expected results.
+The following is sample execution data, assuming the system behaves as expected.
+
+TC ID | Scenario / input             | Expected result  | Actual result (sample) | Status
+------+------------------------------+------------------+------------------------+-------
+TC01  | Login with valid credentials | Login successful | Login successful       | Pass
+TC02  | Search existing book         | Book displayed   | Book displayed         | Pass
+TC03  | Issue available book         | Book issued      | Book issued            | Pass
+TC04  | Return issued book           | Book returned    | Book returned          | Pass
+TC05  | Login with wrong password    | Error message    | Error message          | Pass
+
+Summary: Total = 5; Executed = 5; Passed = 5; Failed = 0 (sample).
+
+Requirement Traceability Matrix (RTM)
+Definition: RTM maps system requirements to their test cases.
+Req ID | Requirement       | Test Case ID | Status (sample)
+-------+-------------------+--------------+----------------
+REQ01  | Authenticate user | TC01, TC05   | Pass
+REQ02  | Search books      | TC02         | Pass
+REQ03  | Issue books       | TC03         | Pass
+REQ04  | Return books      | TC04         | Pass
+
+Requirement Coverage = (Covered requirements / Total requirements) x 100
+= (4/4) x 100 = 100% (of these listed requirements).
+
+Conclusion: In this sample, the listed test cases for Library Management System pass.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Write scenario-based test cases for a lift. (20 Marks)
+
+Aim: To verify the functionality and usability of a lift.
+Assumption: Standard lift, no odd-floor restriction; safety scenarios are controlled test cases.
+
+Test Cases:
+TC ID | Test scenario / input                | Expected result
+------+--------------------------------------+-----------------------------
+TC01  | Select floor                         | Lift reaches selected floor
+TC02  | Press up call button                 | Lift serves upward request
+TC03  | Press down call button               | Lift serves downward request
+TC04  | Open door when stopped               | Door opens
+TC05  | Close door                           | Door closes
+TC06  | Check door during movement           | Door remains closed
+TC07  | Simulate overload in controlled test | Warning; lift does not move
+TC08  | Test emergency alarm                 | Alarm activates
+TC09  | Select multiple floors               | Requested floors served
+TC10  | Simulate obstruction between doors   | Door reopens
+
+Conclusion: The test cases cover the important functions of a lift.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is cyclomatic complexity?
+   Ans: Number of linearly independent paths.
+2. What are nodes and edges?
+   Ans: Nodes are graph points; edges are their connections.
+3. What is a decision node?
+   Ans: A node with alternative outgoing branches.
+4. What is test execution?
+   Ans: Running test cases and comparing actual and expected results.
+5. When does a test case pass?
+   Ans: When actual and expected results match.
+6. What is RTM?
+   Ans: Requirement Traceability Matrix maps requirements to test cases.
+7. What is scenario-based testing?
+   Ans: Testing a system using different usage scenarios.
+8. What is usability testing?
+   Ans: Testing how easy a system is to use.
+
+EASY EXAM TIP: Draw the graph from the question; choose RTM or lift.
