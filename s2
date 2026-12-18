@@ -1,0 +1,127 @@
+SOFTWARE TESTING PRACTICAL | SLIP 02
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Healthcare decision table: 23.
+
+Q.1) Write any five positive test cases for Library Management System. (10 Marks)
+
+Definition: Positive testing checks system behaviour with valid inputs.
+
+Test Cases:
+TC ID | Test scenario / input        | Expected result
+------+------------------------------+-----------------
+TC01  | Login with valid credentials | Login successful
+TC02  | Search existing book         | Book displayed
+TC03  | Issue available book         | Book issued
+TC04  | Return issued book           | Book returned
+TC05  | Add book with valid details  | Book added
+
+Conclusion: The test cases verify positive functionality of Library Management System.
+
+--------------------------------------------------------------------
+
+Q.2) Calculate branch coverage for the given code. (20 Marks)
+
+Definition: Branch coverage checks whether both True and False branches of each decision are executed.
+
+Given Code:
+Read A
+Read B
+If A+B > 10 then
+    Print "A+B is large"
+EndIf
+If A > 5 then
+    Print "A is large"
+EndIf
+
+Flow Graph:
+       Read A, B
+           |
+           v
+       A+B > 10?
+      T /    \ F
+       v      |
+     Print    |
+        \   /
+          v
+        A > 5?
+      T /    \ F
+       v      |
+     Print    |
+        \   /
+          v
+         End
+
+Branches:
+B1 = A+B > 10 (True)
+B2 = A+B > 10 (False)
+B3 = A > 5 (True)
+B4 = A > 5 (False)
+
+Test Cases:
+TC ID | A | B | A+B > 10 | A > 5 | Expected output
+------+---+---+----------+-------+-------------------------
+TC01  | 8 | 5 | True     | True  | A+B is large; A is large
+TC02  | 2 | 3 | False    | False | No output
+
+Total branches = 4; Covered branches = 4.
+Branch Coverage = (Covered branches / Total branches) x 100
+= (4/4) x 100 = 100%.
+Conclusion: 100% branch coverage is achieved using two test cases.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Write a decision table for Healthcare Appointment System. (20 Marks)
+
+Definition: A decision table shows conditions and their corresponding actions.
+Assumption: A registered patient selects an available doctor and available slot.
+
+Conditions and Actions:
+Condition / Action    | R1 | R2 | R3 | R4
+----------------------+----+----+----+---
+Patient registered?   | Y  | Y  | Y  | N
+Doctor available?     | Y  | Y  | N  | -
+Slot available?       | Y  | N  | -  | -
+ACTION                |    |    |    |
+Book appointment      | X  | -  | -  | -
+Select another slot   | -  | X  | -  | -
+Select another doctor | -  | -  | X  | -
+Register patient      | -  | -  | -  | X
+Y = Yes, N = No, - = Not relevant / no action, X = Perform action.
+
+Test Cases:
+TC ID | Test scenario / input    | Expected result
+------+--------------------------+----------------------
+TC01  | All conditions satisfied | Book appointment
+TC02  | Slot available? = No     | Select another slot
+TC03  | Doctor available? = No   | Select another doctor
+TC04  | Patient registered? = No | Register patient
+
+Conclusion: The decision table covers all outcomes of the assumed Healthcare Appointment System flow.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is a test case?
+   Ans: Input, action and expected result used for testing.
+2. What is positive testing?
+   Ans: Testing with valid inputs.
+3. What is negative testing?
+   Ans: Testing with invalid inputs.
+4. What is statement coverage?
+   Ans: Percentage of executable statements tested.
+5. What is branch coverage?
+   Ans: Percentage of decision branches tested.
+6. What is condition coverage?
+   Ans: Percentage of individual condition outcomes tested.
+7. What is path coverage?
+   Ans: Percentage of execution paths tested.
+8. What is a decision table?
+   Ans: A table showing conditions and their actions.
+9. What is a rule?
+   Ans: One combination of conditions and corresponding actions.
+
+EASY EXAM TIP: Branch coverage = covered / total x 100; decision table is also easy.
