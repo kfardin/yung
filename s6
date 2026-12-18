@@ -1,0 +1,131 @@
+SOFTWARE TESTING PRACTICAL | SLIP 06
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Addition coverage: 19; flight positive cases: 22.
+
+Q.1) Prepare test execution data for ATM System. (10 Marks)
+
+Definition: Test execution compares actual results with expected results.
+The following is sample execution data, assuming the system behaves as expected.
+
+TC ID | Scenario / input                     | Expected result              | Actual result (sample)       | Status
+------+--------------------------------------+------------------------------+------------------------------+-------
+TC01  | Enter valid card and PIN             | Access granted               | Access granted               | Pass
+TC02  | Enter incorrect PIN                  | Access denied                | Access denied                | Pass
+TC03  | Withdraw valid amount within balance | Cash dispensed               | Cash dispensed               | Pass
+TC04  | Select balance enquiry               | Balance displayed            | Balance displayed            | Pass
+TC05  | Withdraw above account balance       | Insufficient balance message | Insufficient balance message | Pass
+
+Summary: Total = 5; Executed = 5; Passed = 5; Failed = 0 (sample).
+
+Conclusion: In this sample, the listed test cases for ATM System pass.
+
+--------------------------------------------------------------------
+
+Q.2) Calculate statement, path and condition coverage for given addition code. (20 Marks)
+
+Given Code:
+A. result = a + b
+B. If result > 0
+C.     Print "Positive", result
+D. Else Print "Negative", result
+E. End
+
+Flow Graph:
+A
+        |
+        v
+        B (result > 0)
+   T  /   \  F
+     v     v
+     C     D
+(Positive)  (Negative)
+      \   /
+        v
+        E (End)
+
+Test Cases:
+TC ID | Test scenario / input       | Expected result
+------+-----------------------------+----------------
+TC01  | a=5, b=3; result=8; True    | Positive, 8
+TC02  | a=-5, b=2; result=-3; False | Negative, -3
+
+Statement Coverage: Tests all executable statements.
+Count each read/assignment, if test and print statement; exclude else/end.
+Total statements = 4; Executed statements = 4.
+Statement Coverage = (Executed / Total) x 100 = (4/4) x 100 = 100%.
+
+Path Coverage: Tests all possible execution paths.
+P1: A -> B -> C -> E
+P2: A -> B -> D -> E
+Total paths = 2; Executed paths = 2.
+Path Coverage = (2/2) x 100 = 100%.
+
+Condition Coverage: Tests both True and False outcomes of the condition.
+TC01 -> True; TC02 -> False.
+Total outcomes = 2; Executed outcomes = 2.
+Condition Coverage = (2/2) x 100 = 100%.
+
+Conclusion: The selected test cases achieve 100% of the requested coverage(s).
+Note: The given program prints Negative for zero as well.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Write positive and negative test cases for Flight Booking System. (20 Marks)
+
+1. Positive Test Cases
+Definition: Positive testing checks system behaviour with valid inputs.
+
+Test Cases:
+TC ID | Test scenario / input              | Expected result
+------+------------------------------------+------------------
+TC01  | Login with valid credentials       | Login successful
+TC02  | Search valid route and future date | Flights displayed
+TC03  | Enter valid passenger details      | Details accepted
+TC04  | Select available seat              | Seat selected
+TC05  | Make successful payment            | Ticket confirmed
+
+Conclusion: The test cases verify positive functionality of Flight Booking System.
+
+2. Negative Test Cases
+Definition: Negative testing checks system behaviour with invalid inputs.
+
+Test Cases:
+TC ID | Test scenario / input         | Expected result
+------+-------------------------------+----------------------
+TC01  | Enter wrong password          | Error message
+TC02  | Select past date              | Invalid date message
+TC03  | Leave passenger details empty | Validation message
+TC04  | Select unavailable seat       | Seat unavailable
+TC05  | Payment fails                 | Booking not confirmed
+
+Conclusion: The test cases verify negative functionality of Flight Booking System.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is test execution?
+   Ans: Running test cases and comparing actual and expected results.
+2. When does a test case pass?
+   Ans: When actual and expected results match.
+3. What is RTM?
+   Ans: Requirement Traceability Matrix maps requirements to test cases.
+4. What is statement coverage?
+   Ans: Percentage of executable statements tested.
+5. What is branch coverage?
+   Ans: Percentage of decision branches tested.
+6. What is condition coverage?
+   Ans: Percentage of individual condition outcomes tested.
+7. What is path coverage?
+   Ans: Percentage of execution paths tested.
+8. What is a test case?
+   Ans: Input, action and expected result used for testing.
+9. What is positive testing?
+   Ans: Testing with valid inputs.
+10. What is negative testing?
+   Ans: Testing with invalid inputs.
+
+EASY EXAM TIP: Choose Flight Booking; write five positive and five negative cases.
