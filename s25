@@ -1,0 +1,109 @@
+SOFTWARE TESTING PRACTICAL | SLIP 25
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Social Media use cases: 1; healthcare appointment decision table: 2,23 (different technique).
+
+Q.1) Write BVA and equivalence classes for a password of length exactly 8. (10 Marks)
+
+1. Boundary Value Analysis (BVA)
+Definition: BVA tests values at and near input boundaries.
+Minimum = 8; Maximum = 8
+Boundary values (including nominal value where distinct) = 7, 8, 9
+
+TC ID | Test data | Length | Expected result
+------+-----------+--------+----------------
+TC01  | AAAAAAA   | 7      | Invalid
+TC02  | AAAAAAAA  | 8      | Valid
+TC03  | AAAAAAAAA | 9      | Invalid
+
+2. Equivalence Class Partitioning (ECP)
+Definition: ECP divides inputs into valid and invalid groups.
+Class ID | Input condition | Test data | Type
+---------+-----------------+-----------+--------
+EC01     | Less than 8     | AAAAAAA   | Invalid
+EC02     | Exactly 8       | AAAAAAAA  | Valid
+EC03     | More than 8     | AAAAAAAAA | Invalid
+
+Conclusion: Only valid password characters in the specified range are accepted.
+
+--------------------------------------------------------------------
+
+Q.2) Write use case scenarios for Social Media Platform. (20 Marks)
+
+Definition: A use case describes how a user interacts with a system to achieve a goal.
+Actor: Registered user (or new user for registration).
+Precondition: System is available; login is required for protected functions.
+
+UC ID | Use case     | User action             | System response
+------+--------------+-------------------------+------------------------
+UC01  | Register     | Enter valid details     | Create account
+UC02  | Login        | Enter valid credentials | Sign in
+UC03  | Create post  | Upload text/photo       | Publish post
+UC04  | Like post    | Click Like              | Update like status
+UC05  | Comment      | Submit comment          | Display comment
+UC06  | Share post   | Choose share            | Share post
+UC07  | Search user  | Enter username          | Display users
+UC08  | Follow user  | Click Follow            | Add follow relationship
+UC09  | Send message | Enter and send message  | Deliver message
+UC10  | Logout       | Click Logout            | End session
+
+Alternative flow: Invalid input or unavailable service -> Show error and allow correction/retry.
+Postcondition: The successful action is recorded by the system.
+Conclusion: Major use cases of Social Media Platform are covered.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Prepare test execution data and RTM for Healthcare Appointment System. (20 Marks)
+
+Definition: Test execution compares actual results with expected results.
+The following is sample execution data, assuming the system behaves as expected.
+
+TC ID | Scenario / input      | Expected result       | Actual result (sample) | Status
+------+-----------------------+-----------------------+------------------------+-------
+TC01  | Register patient      | Patient registered    | Patient registered     | Pass
+TC02  | Search doctor         | Doctors displayed     | Doctors displayed      | Pass
+TC03  | Select available slot | Slot selected         | Slot selected          | Pass
+TC04  | Confirm appointment   | Appointment booked    | Appointment booked     | Pass
+TC05  | Cancel appointment    | Appointment cancelled | Appointment cancelled  | Pass
+
+Summary: Total = 5; Executed = 5; Passed = 5; Failed = 0 (sample).
+
+Requirement Traceability Matrix (RTM)
+Definition: RTM maps system requirements to their test cases.
+Req ID | Requirement           | Test Case ID | Status (sample)
+-------+-----------------------+--------------+----------------
+REQ01  | Register patient      | TC01         | Pass
+REQ02  | Find doctor           | TC02         | Pass
+REQ03  | Select available slot | TC03         | Pass
+REQ04  | Book appointment      | TC04         | Pass
+REQ05  | Cancel appointment    | TC05         | Pass
+
+Requirement Coverage = (Covered requirements / Total requirements) x 100
+= (5/5) x 100 = 100% (of these listed requirements).
+
+Conclusion: In this sample, the listed test cases for Healthcare Appointment System pass.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is BVA?
+   Ans: Testing boundary values of an input range.
+2. What is ECP?
+   Ans: Dividing inputs into valid and invalid groups.
+3. What is black box testing?
+   Ans: Testing functionality without knowing the internal code.
+4. What is a use case?
+   Ans: Interaction between an actor and a system to achieve a goal.
+5. What is an actor?
+   Ans: A person or external system interacting with the system.
+6. What is test execution?
+   Ans: Running test cases and comparing actual and expected results.
+7. When does a test case pass?
+   Ans: When actual and expected results match.
+8. What is RTM?
+   Ans: Requirement Traceability Matrix maps requirements to test cases.
+
+EASY EXAM TIP: Choose Social Media usage scenarios, already done in Slip 1.
