@@ -1,0 +1,95 @@
+SOFTWARE TESTING PRACTICAL | SLIP 16
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Login scenarios overlap 4,7; login negative cases: 19; login RTM: 20,22.
+
+Q.1) Write any five positive test cases for Login page. (10 Marks)
+
+Definition: Positive testing checks system behaviour with valid inputs.
+
+Test Cases:
+TC ID | Test scenario / input                   | Expected result
+------+-----------------------------------------+--------------------
+TC01  | Enter valid username and password       | Login successful
+TC02  | Use registered email and valid password | Login successful
+TC03  | Click Show password                     | Password visible
+TC04  | Click Forgot password                   | Recovery page opens
+TC05  | Submit valid credentials using Enter    | Login successful
+
+Conclusion: The test cases verify positive functionality of Login page.
+
+--------------------------------------------------------------------
+
+Q.2) Write scenario-based test cases for water bottle. (20 Marks)
+
+Aim: To verify the functionality and usability of a water bottle.
+Assumption: Reusable bottle with cap.
+
+Test Cases:
+TC ID | Test scenario / input          | Expected result
+------+--------------------------------+---------------------------------
+TC01  | Check colour                   | Matches specification
+TC02  | Check capacity                 | Matches stated capacity
+TC03  | Fill with water                | Holds water
+TC04  | Close cap                      | Cap fits properly
+TC05  | Turn closed bottle upside down | No leakage
+TC06  | Open cap                       | Opens easily
+TC07  | Check grip                     | Easy to hold
+TC08  | Wash bottle                    | Can be cleaned easily
+TC09  | Inspect material and edges     | No sharp edges; correct material
+TC10  | Repeated normal use            | Remains usable
+
+Conclusion: The test cases cover the important functions of a water bottle.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Prepare decision table for Online Banking System. (20 Marks)
+
+Definition: A decision table shows conditions and their corresponding actions.
+Assumption: Other transfer checks are satisfied; user transfers money to a beneficiary.
+
+Conditions and Actions:
+Condition / Action        | R1 | R2 | R3 | R4
+--------------------------+----+----+----+---
+Valid login?              | Y  | Y  | Y  | N
+Beneficiary valid?        | Y  | Y  | N  | -
+Sufficient balance?       | Y  | N  | -  | -
+ACTION                    |    |    |    |
+Transfer money            | X  | -  | -  | -
+Show insufficient balance | -  | X  | -  | -
+Show invalid beneficiary  | -  | -  | X  | -
+Reject login              | -  | -  | -  | X
+Y = Yes, N = No, - = Not relevant / no action, X = Perform action.
+
+Test Cases:
+TC ID | Test scenario / input    | Expected result
+------+--------------------------+--------------------------
+TC01  | All conditions satisfied | Transfer money
+TC02  | Sufficient balance? = No | Show insufficient balance
+TC03  | Beneficiary valid? = No  | Show invalid beneficiary
+TC04  | Valid login? = No        | Reject login
+
+Conclusion: The decision table covers all outcomes of the assumed Online Banking flow.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is a test case?
+   Ans: Input, action and expected result used for testing.
+2. What is positive testing?
+   Ans: Testing with valid inputs.
+3. What is negative testing?
+   Ans: Testing with invalid inputs.
+4. What is scenario-based testing?
+   Ans: Testing a system using different usage scenarios.
+5. What is usability testing?
+   Ans: Testing how easy a system is to use.
+6. What is a decision table?
+   Ans: A table showing conditions and their actions.
+7. What is a rule?
+   Ans: One combination of conditions and corresponding actions.
+
+EASY EXAM TIP: Bottle test cases are similar to pen and chair.
