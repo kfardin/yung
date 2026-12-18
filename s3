@@ -1,0 +1,111 @@
+SOFTWARE TESTING PRACTICAL | SLIP 03
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Pen: 8,12,20; library execution also used in 5,9,12.
+
+Q.1) Prepare test execution data for Library Management System. (10 Marks)
+
+Definition: Test execution compares actual results with expected results.
+The following is sample execution data, assuming the system behaves as expected.
+
+TC ID | Scenario / input             | Expected result  | Actual result (sample) | Status
+------+------------------------------+------------------+------------------------+-------
+TC01  | Login with valid credentials | Login successful | Login successful       | Pass
+TC02  | Search existing book         | Book displayed   | Book displayed         | Pass
+TC03  | Issue available book         | Book issued      | Book issued            | Pass
+TC04  | Return issued book           | Book returned    | Book returned          | Pass
+TC05  | Login with wrong password    | Error message    | Error message          | Pass
+
+Summary: Total = 5; Executed = 5; Passed = 5; Failed = 0 (sample).
+
+Conclusion: In this sample, the listed test cases for Library Management System pass.
+
+--------------------------------------------------------------------
+
+Q.2) Find cyclomatic complexity of even or odd checking. (20 Marks)
+
+Definition: Cyclomatic complexity is the number of independent paths.
+
+Program:
+A. Read N
+B. If N % 2 == 0
+C.     Print "Even"
+D. Else Print "Odd"
+E. End
+
+Flow Graph:
+A
+        |
+        v
+        B (N % 2 == 0)
+   T  /   \  F
+     v     v
+     C     D
+(Even)  (Odd)
+      \   /
+        v
+        E (End)
+
+N = 5, E = 5, P = 1.
+V(G) = E - N + 2 = 5 - 5 + 2 = 2.
+V(G) = P + 1 = 1 + 1 = 2.
+
+Independent paths:
+P1: A -> B -> C -> E
+P2: A -> B -> D -> E
+
+Test Cases:
+TC ID | Test scenario / input | Expected result
+------+-----------------------+----------------
+TC01  | N = 4                 | Even
+TC02  | N = 5                 | Odd
+
+Conclusion: Cyclomatic Complexity = 2.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Write scenario-based test cases for a pen. (20 Marks)
+
+Aim: To verify the functionality and usability of a pen.
+Assumption: Normal refillable pen with cap.
+
+Test Cases:
+TC ID | Test scenario / input        | Expected result
+------+------------------------------+----------------------
+TC01  | Check colour                 | Matches specification
+TC02  | Check size                   | Matches specification
+TC03  | Write on paper               | Writes clearly
+TC04  | Check ink flow               | Ink flows smoothly
+TC05  | Hold and write               | Comfortable grip
+TC06  | Inspect ink leakage          | No leakage
+TC07  | Fit the cap                  | Cap fits correctly
+TC08  | Drop from normal desk height | Pen remains usable
+TC09  | Write continuously           | Smooth writing
+TC10  | Replace refill               | Refill fits and works
+
+Conclusion: The test cases cover the important functions of a pen.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is test execution?
+   Ans: Running test cases and comparing actual and expected results.
+2. When does a test case pass?
+   Ans: When actual and expected results match.
+3. What is RTM?
+   Ans: Requirement Traceability Matrix maps requirements to test cases.
+4. What is cyclomatic complexity?
+   Ans: Number of linearly independent paths.
+5. What are nodes and edges?
+   Ans: Nodes are graph points; edges are their connections.
+6. What is a decision node?
+   Ans: A node with alternative outgoing branches.
+7. What is scenario-based testing?
+   Ans: Testing a system using different usage scenarios.
+8. What is usability testing?
+   Ans: Testing how easy a system is to use.
+
+EASY EXAM TIP: Even/odd complexity is 2; pen question repeats four times.
