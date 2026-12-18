@@ -1,0 +1,109 @@
+SOFTWARE TESTING PRACTICAL | SLIP 20
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Login RTM: 22; pen: 3,8,12.
+
+Q.1) Write BVA and equivalence classes for "Only 10 Pizza can be ordered". (10 Marks)
+
+1. Boundary Value Analysis (BVA)
+Definition: BVA tests values at and near input boundaries.
+Minimum = 10; Maximum = 10
+Boundary values (including nominal value where distinct) = 9, 10, 11
+
+TC ID | Test data | Quantity | Expected result
+------+-----------+----------+----------------
+TC01  | 9         | 9        | Invalid
+TC02  | 10        | 10       | Valid
+TC03  | 11        | 11       | Invalid
+
+2. Equivalence Class Partitioning (ECP)
+Definition: ECP divides inputs into valid and invalid groups.
+Class ID | Input condition     | Test data | Type
+---------+---------------------+-----------+--------
+EC01     | Less than 10        | 9         | Invalid
+EC02     | Exactly 10          | 10        | Valid
+EC03     | More than 10        | 11        | Invalid
+EC04     | Fractional quantity | 1.5       | Invalid
+EC05     | Non-numeric input   | ABC       | Invalid
+
+Conclusion: Only valid whole pizza quantities in the specified range are accepted.
+
+Note: Interpreted "Only 10 Pizza" as exactly 10. If the examiner means at most 10 pizzas, use valid range 1 to 10 (assuming minimum 1). Alternate BVA: 0 invalid, 1 valid, 2 valid, 5 valid, 9 valid, 10 valid, 11 invalid; ECP: <=0 invalid, 1-10 valid, >10 invalid, fractional/non-numeric invalid.
+
+--------------------------------------------------------------------
+
+Q.2) Prepare test execution data and RTM for Login System. (20 Marks)
+
+Definition: Test execution compares actual results with expected results.
+The following is sample execution data, assuming the system behaves as expected.
+
+TC ID | Scenario / input                  | Expected result     | Actual result (sample) | Status
+------+-----------------------------------+---------------------+------------------------+-------
+TC01  | Enter valid username and password | Login successful    | Login successful       | Pass
+TC02  | Enter wrong password              | Error message       | Error message          | Pass
+TC03  | Enter unknown username            | Error message       | Error message          | Pass
+TC04  | Click Show password               | Password visible    | Password visible       | Pass
+TC05  | Click Forgot password             | Recovery page opens | Recovery page opens    | Pass
+
+Summary: Total = 5; Executed = 5; Passed = 5; Failed = 0 (sample).
+
+Requirement Traceability Matrix (RTM)
+Definition: RTM maps system requirements to their test cases.
+Req ID | Requirement       | Test Case ID     | Status (sample)
+-------+-------------------+------------------+----------------
+REQ01  | Authenticate user | TC01, TC02, TC03 | Pass
+REQ02  | Show password     | TC04             | Pass
+REQ03  | Recover password  | TC05             | Pass
+
+Requirement Coverage = (Covered requirements / Total requirements) x 100
+= (3/3) x 100 = 100% (of these listed requirements).
+
+Conclusion: In this sample, the listed test cases for Login System pass.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Write scenario-based test cases for a pen. (20 Marks)
+
+Aim: To verify the functionality and usability of a pen.
+Assumption: Normal refillable pen with cap.
+
+Test Cases:
+TC ID | Test scenario / input        | Expected result
+------+------------------------------+----------------------
+TC01  | Check colour                 | Matches specification
+TC02  | Check size                   | Matches specification
+TC03  | Write on paper               | Writes clearly
+TC04  | Check ink flow               | Ink flows smoothly
+TC05  | Hold and write               | Comfortable grip
+TC06  | Inspect ink leakage          | No leakage
+TC07  | Fit the cap                  | Cap fits correctly
+TC08  | Drop from normal desk height | Pen remains usable
+TC09  | Write continuously           | Smooth writing
+TC10  | Replace refill               | Refill fits and works
+
+Conclusion: The test cases cover the important functions of a pen.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is BVA?
+   Ans: Testing boundary values of an input range.
+2. What is ECP?
+   Ans: Dividing inputs into valid and invalid groups.
+3. What is black box testing?
+   Ans: Testing functionality without knowing the internal code.
+4. What is test execution?
+   Ans: Running test cases and comparing actual and expected results.
+5. When does a test case pass?
+   Ans: When actual and expected results match.
+6. What is RTM?
+   Ans: Requirement Traceability Matrix maps requirements to test cases.
+7. What is scenario-based testing?
+   Ans: Testing a system using different usage scenarios.
+8. What is usability testing?
+   Ans: Testing how easy a system is to use.
+
+EASY EXAM TIP: Choose pen; same answer used four times.
