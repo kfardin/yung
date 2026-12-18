@@ -1,0 +1,131 @@
+SOFTWARE TESTING PRACTICAL | SLIP 18
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Password BVA: 21; score complexity: 1,10.
+
+Q.1) Write BVA and equivalence classes for password accepting 6 to 10 characters. (10 Marks)
+
+1. Boundary Value Analysis (BVA)
+Definition: BVA tests values at and near input boundaries.
+Minimum = 6; Maximum = 10
+Boundary values (including nominal value where distinct) = 5, 6, 7, 8, 9, 10, 11
+
+TC ID | Test data   | Length | Expected result
+------+-------------+--------+----------------
+TC01  | AAAAA       | 5      | Invalid
+TC02  | AAAAAA      | 6      | Valid
+TC03  | AAAAAAA     | 7      | Valid
+TC04  | AAAAAAAA    | 8      | Valid
+TC05  | AAAAAAAAA   | 9      | Valid
+TC06  | AAAAAAAAAA  | 10     | Valid
+TC07  | AAAAAAAAAAA | 11     | Invalid
+
+2. Equivalence Class Partitioning (ECP)
+Definition: ECP divides inputs into valid and invalid groups.
+Class ID | Input condition | Test data   | Type
+---------+-----------------+-------------+--------
+EC01     | Less than 6     | AAAAA       | Invalid
+EC02     | 6 to 10         | AAAAAA      | Valid
+EC03     | More than 10    | AAAAAAAAAAA | Invalid
+
+Conclusion: Only valid password characters in the specified range are accepted.
+
+--------------------------------------------------------------------
+
+Q.2) Prepare test scenarios for pencil. (20 Marks)
+
+Aim: To verify the functionality and usability of a pencil.
+Assumption: Ordinary wooden graphite pencil.
+
+Test Cases:
+TC ID | Test scenario / input | Expected result
+------+-----------------------+--------------------------------------
+TC01  | Check size            | Matches specification
+TC02  | Check colour          | Matches specification
+TC03  | Write on paper        | Clear writing
+TC04  | Sharpen pencil        | Lead exposed properly
+TC05  | Check lead strength   | Lead does not break in normal writing
+TC06  | Check grip            | Comfortable grip
+TC07  | Erase pencil mark     | Mark erases
+TC08  | Write continuously    | Writes smoothly
+TC09  | Inspect wood          | No splinters
+TC10  | Check lead grade      | Matches stated grade
+
+Conclusion: The test cases cover the important functions of a pencil.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Calculate cyclomatic complexity for the given score code. (20 Marks)
+
+Definition: Cyclomatic complexity is the number of linearly independent paths in a program.
+
+Given Code:
+A. input(score)
+B. if score < 45
+C.     print("fail")
+D. else print("pass")
+E. if score > 80
+F.     print("distinction")
+G. end
+
+Flow Graph (draw circles and arrows):
+            A
+            |
+            v
+            B
+       T  /   \  F
+         v     v
+         C     D
+          \   /
+            v
+            E
+       T  /   \  F
+         v     |
+         F     |
+          \   /
+            v
+            G
+
+Nodes (N) = 7; Edges (E) = 8; Decision nodes (P) = 2 (B, E).
+Formula: V(G) = E - N + 2 = 8 - 7 + 2 = 3.
+Formula: V(G) = P + 1 = 2 + 1 = 3.
+
+Independent Paths:
+P1: A -> B -> C -> E -> G
+P2: A -> B -> D -> E -> G
+P3: A -> B -> D -> E -> F -> G
+
+Test Cases:
+TC ID | Test scenario / input | Expected result
+------+-----------------------+------------------
+TC01  | Score = 30 (P1)       | Fail
+TC02  | Score = 60 (P2)       | Pass
+TC03  | Score = 90 (P3)       | Pass, Distinction
+
+Conclusion: Cyclomatic Complexity = 3.
+Note: The second if is a separate condition.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is BVA?
+   Ans: Testing boundary values of an input range.
+2. What is ECP?
+   Ans: Dividing inputs into valid and invalid groups.
+3. What is black box testing?
+   Ans: Testing functionality without knowing the internal code.
+4. What is scenario-based testing?
+   Ans: Testing a system using different usage scenarios.
+5. What is usability testing?
+   Ans: Testing how easy a system is to use.
+6. What is cyclomatic complexity?
+   Ans: Number of linearly independent paths.
+7. What are nodes and edges?
+   Ans: Nodes are graph points; edges are their connections.
+8. What is a decision node?
+   Ans: A node with alternative outgoing branches.
+
+EASY EXAM TIP: Score complexity is already prepared in Slip 1.
