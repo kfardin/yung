@@ -1,0 +1,99 @@
+SOFTWARE TESTING PRACTICAL | SLIP 22
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Login RTM: 20; flight positive cases: 6.
+
+Q.1) Write any five positive test cases for Flight Booking System. (10 Marks)
+
+Definition: Positive testing checks system behaviour with valid inputs.
+
+Test Cases:
+TC ID | Test scenario / input              | Expected result
+------+------------------------------------+------------------
+TC01  | Login with valid credentials       | Login successful
+TC02  | Search valid route and future date | Flights displayed
+TC03  | Enter valid passenger details      | Details accepted
+TC04  | Select available seat              | Seat selected
+TC05  | Make successful payment            | Ticket confirmed
+
+Conclusion: The test cases verify positive functionality of Flight Booking System.
+
+--------------------------------------------------------------------
+
+Q.2) Write use case scenarios for Mobile Payment Application. (20 Marks)
+
+Definition: A use case describes how a user interacts with a system to achieve a goal.
+Actor: Registered user (or new user for registration).
+Precondition: System is available; login is required for protected functions.
+
+UC ID | Use case         | User action                 | System response
+------+------------------+-----------------------------+-------------------------
+UC01  | Login            | Enter valid credentials/PIN | Open app
+UC02  | Link account     | Enter valid account details | Link account
+UC03  | Check balance    | Select linked account       | Show balance
+UC04  | Pay contact      | Select recipient and amount | Show payment summary
+UC05  | Scan QR          | Scan valid code             | Show recipient
+UC06  | Confirm payment  | Authenticate payment        | Process payment
+UC07  | Receive money    | Open received payment       | Show receipt
+UC08  | View history     | Select transactions         | Show transactions
+UC09  | Download receipt | Choose transaction          | Display/download receipt
+UC10  | Logout           | Click Logout                | End session
+
+Alternative flow: Invalid input or unavailable service -> Show error and allow correction/retry.
+Postcondition: The successful action is recorded by the system.
+Conclusion: Major use cases of Mobile Payment Application are covered.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Prepare test execution data and RTM for Login System. (20 Marks)
+
+Definition: Test execution compares actual results with expected results.
+The following is sample execution data, assuming the system behaves as expected.
+
+TC ID | Scenario / input                  | Expected result     | Actual result (sample) | Status
+------+-----------------------------------+---------------------+------------------------+-------
+TC01  | Enter valid username and password | Login successful    | Login successful       | Pass
+TC02  | Enter wrong password              | Error message       | Error message          | Pass
+TC03  | Enter unknown username            | Error message       | Error message          | Pass
+TC04  | Click Show password               | Password visible    | Password visible       | Pass
+TC05  | Click Forgot password             | Recovery page opens | Recovery page opens    | Pass
+
+Summary: Total = 5; Executed = 5; Passed = 5; Failed = 0 (sample).
+
+Requirement Traceability Matrix (RTM)
+Definition: RTM maps system requirements to their test cases.
+Req ID | Requirement       | Test Case ID     | Status (sample)
+-------+-------------------+------------------+----------------
+REQ01  | Authenticate user | TC01, TC02, TC03 | Pass
+REQ02  | Show password     | TC04             | Pass
+REQ03  | Recover password  | TC05             | Pass
+
+Requirement Coverage = (Covered requirements / Total requirements) x 100
+= (3/3) x 100 = 100% (of these listed requirements).
+
+Conclusion: In this sample, the listed test cases for Login System pass.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is a test case?
+   Ans: Input, action and expected result used for testing.
+2. What is positive testing?
+   Ans: Testing with valid inputs.
+3. What is negative testing?
+   Ans: Testing with invalid inputs.
+4. What is a use case?
+   Ans: Interaction between an actor and a system to achieve a goal.
+5. What is an actor?
+   Ans: A person or external system interacting with the system.
+6. What is test execution?
+   Ans: Running test cases and comparing actual and expected results.
+7. When does a test case pass?
+   Ans: When actual and expected results match.
+8. What is RTM?
+   Ans: Requirement Traceability Matrix maps requirements to test cases.
+
+EASY EXAM TIP: Choose Login RTM, same as Slip 20.
