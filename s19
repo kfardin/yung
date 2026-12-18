@@ -1,0 +1,129 @@
+SOFTWARE TESTING PRACTICAL | SLIP 19
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Addition coverage: 6.
+
+Q.1) Write any five negative test cases for Login page. (10 Marks)
+
+Definition: Negative testing checks system behaviour with invalid inputs.
+
+Test Cases:
+TC ID | Test scenario / input   | Expected result
+------+-------------------------+------------------------
+TC01  | Enter wrong password    | Error message
+TC02  | Enter unknown username  | Error message
+TC03  | Leave username empty    | Required field message
+TC04  | Leave password empty    | Required field message
+TC05  | Leave both fields empty | Required field messages
+
+Conclusion: The test cases verify negative functionality of Login page.
+
+--------------------------------------------------------------------
+
+Q.2) Prepare test execution data and RTM for Healthcare Management System. (20 Marks)
+
+Definition: Test execution compares actual results with expected results.
+The following is sample execution data, assuming the system behaves as expected.
+
+TC ID | Scenario / input           | Expected result    | Actual result (sample) | Status
+------+----------------------------+--------------------+------------------------+-------
+TC01  | Register new patient       | Patient registered | Patient registered     | Pass
+TC02  | Book available appointment | Appointment booked | Appointment booked     | Pass
+TC03  | Add patient visit details  | Details saved      | Details saved          | Pass
+TC04  | Generate patient bill      | Bill generated     | Bill generated         | Pass
+TC05  | Search patient record      | Record displayed   | Record displayed       | Pass
+
+Summary: Total = 5; Executed = 5; Passed = 5; Failed = 0 (sample).
+
+Requirement Traceability Matrix (RTM)
+Definition: RTM maps system requirements to their test cases.
+Req ID | Requirement              | Test Case ID | Status (sample)
+-------+--------------------------+--------------+----------------
+REQ01  | Register patient         | TC01         | Pass
+REQ02  | Book appointment         | TC02         | Pass
+REQ03  | Manage visits            | TC03         | Pass
+REQ04  | Generate bills           | TC04         | Pass
+REQ05  | Retrieve patient records | TC05         | Pass
+
+Requirement Coverage = (Covered requirements / Total requirements) x 100
+= (5/5) x 100 = 100% (of these listed requirements).
+
+Conclusion: In this sample, the listed test cases for Healthcare Management System pass.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Calculate statement, path and condition coverage for the given addition code. (20 Marks)
+
+Given Code:
+A. result = a + b
+B. If result > 0
+C.     Print "Positive", result
+D. Else Print "Negative", result
+E. End
+
+Flow Graph:
+A
+        |
+        v
+        B (result > 0)
+   T  /   \  F
+     v     v
+     C     D
+(Positive)  (Negative)
+      \   /
+        v
+        E (End)
+
+Test Cases:
+TC ID | Test scenario / input       | Expected result
+------+-----------------------------+----------------
+TC01  | a=5, b=3; result=8; True    | Positive, 8
+TC02  | a=-5, b=2; result=-3; False | Negative, -3
+
+Statement Coverage: Tests all executable statements.
+Count each read/assignment, if test and print statement; exclude else/end.
+Total statements = 4; Executed statements = 4.
+Statement Coverage = (Executed / Total) x 100 = (4/4) x 100 = 100%.
+
+Path Coverage: Tests all possible execution paths.
+P1: A -> B -> C -> E
+P2: A -> B -> D -> E
+Total paths = 2; Executed paths = 2.
+Path Coverage = (2/2) x 100 = 100%.
+
+Condition Coverage: Tests both True and False outcomes of the condition.
+TC01 -> True; TC02 -> False.
+Total outcomes = 2; Executed outcomes = 2.
+Condition Coverage = (2/2) x 100 = 100%.
+
+Conclusion: The selected test cases achieve 100% of the requested coverage(s).
+Note: The given program prints Negative for zero as well.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is a test case?
+   Ans: Input, action and expected result used for testing.
+2. What is positive testing?
+   Ans: Testing with valid inputs.
+3. What is negative testing?
+   Ans: Testing with invalid inputs.
+4. What is test execution?
+   Ans: Running test cases and comparing actual and expected results.
+5. When does a test case pass?
+   Ans: When actual and expected results match.
+6. What is RTM?
+   Ans: Requirement Traceability Matrix maps requirements to test cases.
+7. What is statement coverage?
+   Ans: Percentage of executable statements tested.
+8. What is branch coverage?
+   Ans: Percentage of decision branches tested.
+9. What is condition coverage?
+   Ans: Percentage of individual condition outcomes tested.
+10. What is path coverage?
+   Ans: Percentage of execution paths tested.
+
+EASY EXAM TIP: Choose addition coverage if comfortable; same code as Slip 6.
