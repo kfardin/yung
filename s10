@@ -1,0 +1,119 @@
+SOFTWARE TESTING PRACTICAL | SLIP 10
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: Score complexity: 1,18.
+
+Q.1) Write any five negative test cases for ATM System. (10 Marks)
+
+Definition: Negative testing checks system behaviour with invalid inputs.
+
+Test Cases:
+TC ID | Test scenario / input            | Expected result
+------+----------------------------------+-----------------------------
+TC01  | Enter incorrect PIN              | Access denied
+TC02  | Insert unsupported card          | Card rejected
+TC03  | Withdraw above account balance   | Insufficient balance message
+TC04  | Enter invalid amount (e.g. -100) | Invalid amount message
+TC05  | Enter amount above daily limit   | Limit exceeded message
+
+Conclusion: The test cases verify negative functionality of ATM System.
+
+--------------------------------------------------------------------
+
+Q.2) Write scenario-based test cases for Facebook Application Registration. (20 Marks)
+
+Aim: To verify the functionality and usability of Facebook registration.
+Assumption: Standard registration flow with verification and applicable age eligibility.
+
+Test Cases:
+TC ID | Test scenario / input               | Expected result
+------+-------------------------------------+-------------------------------------
+TC01  | Enter valid name/email/password/DOB | Registration proceeds
+TC02  | Leave name empty                    | Validation message
+TC03  | Enter invalid email                 | Validation message
+TC04  | Use already registered email        | Account exists message
+TC05  | Enter weak password                 | Password warning
+TC06  | Leave password empty                | Required field message
+TC07  | Enter eligible date of birth        | Date accepted
+TC08  | Enter underage date of birth        | Registration rejected per age policy
+TC09  | Enter valid verification code       | Account verified
+TC10  | Enter wrong verification code       | Error message
+
+Conclusion: The test cases cover the important functions of Facebook registration.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Calculate cyclomatic complexity for given score code. (20 Marks)
+
+Definition: Cyclomatic complexity is the number of linearly independent paths in a program.
+
+Given Code:
+A. input(score)
+B. if score < 45
+C.     print("fail")
+D. else print("pass")
+E. if score > 80
+F.     print("distinction")
+G. end
+
+Flow Graph (draw circles and arrows):
+            A
+            |
+            v
+            B
+       T  /   \  F
+         v     v
+         C     D
+          \   /
+            v
+            E
+       T  /   \  F
+         v     |
+         F     |
+          \   /
+            v
+            G
+
+Nodes (N) = 7; Edges (E) = 8; Decision nodes (P) = 2 (B, E).
+Formula: V(G) = E - N + 2 = 8 - 7 + 2 = 3.
+Formula: V(G) = P + 1 = 2 + 1 = 3.
+
+Independent Paths:
+P1: A -> B -> C -> E -> G
+P2: A -> B -> D -> E -> G
+P3: A -> B -> D -> E -> F -> G
+
+Test Cases:
+TC ID | Test scenario / input | Expected result
+------+-----------------------+------------------
+TC01  | Score = 30 (P1)       | Fail
+TC02  | Score = 60 (P2)       | Pass
+TC03  | Score = 90 (P3)       | Pass, Distinction
+
+Conclusion: Cyclomatic Complexity = 3.
+Note: The second if is a separate condition.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is a test case?
+   Ans: Input, action and expected result used for testing.
+2. What is positive testing?
+   Ans: Testing with valid inputs.
+3. What is negative testing?
+   Ans: Testing with invalid inputs.
+4. What is scenario-based testing?
+   Ans: Testing a system using different usage scenarios.
+5. What is usability testing?
+   Ans: Testing how easy a system is to use.
+6. What is cyclomatic complexity?
+   Ans: Number of linearly independent paths.
+7. What are nodes and edges?
+   Ans: Nodes are graph points; edges are their connections.
+8. What is a decision node?
+   Ans: A node with alternative outgoing branches.
+
+EASY EXAM TIP: Choose score complexity, already prepared in Slip 1.
