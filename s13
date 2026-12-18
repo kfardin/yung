@@ -1,0 +1,98 @@
+SOFTWARE TESTING PRACTICAL | SLIP 13
+SPPU MSc (Computer Application) Sem III | 35 Marks
+Q1 compulsory: 10 | Q2 choose ONE option: 20 | Viva: 5
+====================================================================
+
+REPEATED QUESTIONS: ATM execution also in 6; Google Search: 23.
+
+Q.1) Prepare test execution data for Hospital Bed Management System. (10 Marks)
+
+Definition: Test execution compares actual results with expected results.
+The following is sample execution data, assuming the system behaves as expected.
+
+TC ID | Scenario / input             | Expected result          | Actual result (sample)   | Status
+------+------------------------------+--------------------------+--------------------------+-------
+TC01  | View bed availability        | Available beds displayed | Available beds displayed | Pass
+TC02  | Admit patient to free bed    | Bed allocated            | Bed allocated            | Pass
+TC03  | Transfer patient to free bed | Bed allocation updated   | Bed allocation updated   | Pass
+TC04  | Discharge patient            | Bed released             | Bed released             | Pass
+TC05  | Try assigning occupied bed   | Allocation rejected      | Allocation rejected      | Pass
+
+Summary: Total = 5; Executed = 5; Passed = 5; Failed = 0 (sample).
+
+Conclusion: In this sample, the listed test cases for Hospital Bed Management System pass.
+
+--------------------------------------------------------------------
+
+Q.2) Prepare test execution data and RTM for ATM System. (20 Marks)
+
+Definition: Test execution compares actual results with expected results.
+The following is sample execution data, assuming the system behaves as expected.
+
+TC ID | Scenario / input                     | Expected result              | Actual result (sample)       | Status
+------+--------------------------------------+------------------------------+------------------------------+-------
+TC01  | Enter valid card and PIN             | Access granted               | Access granted               | Pass
+TC02  | Enter incorrect PIN                  | Access denied                | Access denied                | Pass
+TC03  | Withdraw valid amount within balance | Cash dispensed               | Cash dispensed               | Pass
+TC04  | Select balance enquiry               | Balance displayed            | Balance displayed            | Pass
+TC05  | Withdraw above account balance       | Insufficient balance message | Insufficient balance message | Pass
+
+Summary: Total = 5; Executed = 5; Passed = 5; Failed = 0 (sample).
+
+Requirement Traceability Matrix (RTM)
+Definition: RTM maps system requirements to their test cases.
+Req ID | Requirement             | Test Case ID | Status (sample)
+-------+-------------------------+--------------+----------------
+REQ01  | Authenticate cardholder | TC01, TC02   | Pass
+REQ02  | Withdraw cash safely    | TC03, TC05   | Pass
+REQ03  | Show balance            | TC04         | Pass
+
+Requirement Coverage = (Covered requirements / Total requirements) x 100
+= (3/3) x 100 = 100% (of these listed requirements).
+
+Conclusion: In this sample, the listed test cases for ATM System pass.
+
+--------------------------------------------------------------------
+
+Q.2) OR - Prepare test scenarios for Google Search. (20 Marks)
+
+Aim: To verify the functionality and usability of Google Search.
+
+Test Cases:
+TC ID | Test scenario / input                | Expected result
+------+--------------------------------------+--------------------------------
+TC01  | Search valid keyword                 | Relevant results displayed
+TC02  | Search multi-word query              | Relevant results displayed
+TC03  | Search misspelled word               | Results or correction displayed
+TC04  | Search using capital letters         | Relevant results displayed
+TC05  | Search in another supported language | Relevant results displayed
+TC06  | Search using numbers                 | Matching results displayed
+TC07  | Submit empty query                   | No search or suitable prompt
+TC08  | Click result link                    | Correct result page opens
+TC09  | Select Images tab                    | Image results displayed
+TC10  | Use search suggestions               | Suggestions displayed
+
+Conclusion: The test cases cover the important functions of Google Search.
+
+--------------------------------------------------------------------
+
+Q.3) VIVA (5 Marks)
+
+1. What is test execution?
+   Ans: Running test cases and comparing actual and expected results.
+2. When does a test case pass?
+   Ans: When actual and expected results match.
+3. What is RTM?
+   Ans: Requirement Traceability Matrix maps requirements to test cases.
+4. What is scenario-based testing?
+   Ans: Testing a system using different usage scenarios.
+5. What is usability testing?
+   Ans: Testing how easy a system is to use.
+6. What is a test case?
+   Ans: Input, action and expected result used for testing.
+7. What is positive testing?
+   Ans: Testing with valid inputs.
+8. What is negative testing?
+   Ans: Testing with invalid inputs.
+
+EASY EXAM TIP: Google Search is easiest; remember 10 everyday search scenarios.
